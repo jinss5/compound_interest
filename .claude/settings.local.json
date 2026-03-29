@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//Users/jinseokoh/claude_projects/**)",
+      "Bash(npm create:*)",
+      "Bash(npx:*)"
+    ]
+  }
+}
