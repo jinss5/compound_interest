@@ -3,7 +3,10 @@
     "allow": [
       "Read(//Users/jinseokoh/claude_projects/**)",
       "Bash(npm create:*)",
-      "Bash(npx:*)"
+      "Bash(npx:*)",
+      "Bash(npm install:*)",
+      "Bash(npm test:*)",
+      "Bash(git add:*)"
     ]
   }
 }
