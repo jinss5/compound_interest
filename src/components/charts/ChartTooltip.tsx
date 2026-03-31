@@ -20,15 +20,15 @@ export function ChartTooltip({
   if (!point) return null;
 
   return (
-    <div className="bg-white border border-gray-200 rounded shadow-sm p-3 text-xs min-w-[180px]">
-      <p className="font-semibold text-gray-900 mb-2">Year {label}</p>
+    <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded shadow-sm p-3 text-xs min-w-[180px]">
+      <p className="font-semibold text-gray-900 dark:text-gray-100 mb-2">Year {label}</p>
       <div className="flex flex-col gap-1">
         <Row
           label="Portfolio Value"
           value={formatCurrency(point.totalValue)}
           bold
         />
-        <div className="border-t border-gray-100 my-1" />
+        <div className="border-t border-gray-100 dark:border-gray-700 my-1" />
         <Row label="Initial Principal" value={formatCurrency(point.initialPrincipal)} />
         <Row
           label="Contributions"
@@ -40,7 +40,7 @@ export function ChartTooltip({
         />
         {point.effectiveAnnualReturn !== undefined && (
           <>
-            <div className="border-t border-gray-100 my-1" />
+            <div className="border-t border-gray-100 dark:border-gray-700 my-1" />
             <Row
               label="Return Assumption"
               value={formatPercent(point.effectiveAnnualReturn)}
@@ -63,10 +63,10 @@ function Row({
 }) {
   return (
     <div className="flex justify-between gap-4">
-      <span className={bold ? 'font-medium text-gray-900' : 'text-gray-500'}>
+      <span className={bold ? 'font-medium text-gray-900 dark:text-gray-100' : 'text-gray-500 dark:text-gray-400'}>
         {label}
       </span>
-      <span className={bold ? 'font-semibold text-gray-900' : 'text-gray-700'}>
+      <span className={bold ? 'font-semibold text-gray-900 dark:text-gray-100' : 'text-gray-700 dark:text-gray-300'}>
         {value}
       </span>
     </div>

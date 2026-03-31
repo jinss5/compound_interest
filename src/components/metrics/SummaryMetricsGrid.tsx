@@ -23,11 +23,11 @@ export function SummaryMetricsGrid({ result }: SummaryMetricsGridProps) {
   return (
     <div className="flex flex-col gap-4">
       {/* Hero metric */}
-      <div className="border border-gray-200 rounded-lg p-4">
-        <p className="text-xs text-gray-500 uppercase tracking-wide mb-1">
+      <div className="border border-gray-200 dark:border-gray-700 rounded-lg p-4">
+        <p className="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-1">
           Final Portfolio Value
         </p>
-        <p className="text-3xl font-bold text-gray-900">
+        <p className="text-3xl font-bold text-gray-900 dark:text-gray-100">
           {formatCurrency(finalPortfolioValue)}
         </p>
       </div>
@@ -63,14 +63,14 @@ export function SummaryMetricsGrid({ result }: SummaryMetricsGridProps) {
       </div>
 
       {/* Share breakdown bar */}
-      <div className="border border-gray-200 rounded-lg p-4">
-        <p className="text-xs text-gray-500 mb-2">Portfolio Composition</p>
+      <div className="border border-gray-200 dark:border-gray-700 rounded-lg p-4">
+        <p className="text-xs text-gray-500 dark:text-gray-400 mb-2">Portfolio Composition</p>
         <div className="flex rounded overflow-hidden h-5 mb-2" aria-hidden="true">
           <div
             style={{
               width: `${100 - contributionSharePercent - growthSharePercent}%`,
             }}
-            className="bg-gray-200"
+            className="bg-gray-200 dark:bg-gray-600"
           />
           <div
             style={{ width: `${contributionSharePercent}%` }}
@@ -81,9 +81,9 @@ export function SummaryMetricsGrid({ result }: SummaryMetricsGridProps) {
             className="bg-gray-900"
           />
         </div>
-        <div className="flex flex-wrap gap-3 text-xs text-gray-600">
+        <div className="flex flex-wrap gap-3 text-xs text-gray-600 dark:text-gray-400">
           <span className="flex items-center gap-1">
-            <span className="w-2.5 h-2.5 rounded-sm bg-gray-200 inline-block" />
+            <span className="w-2.5 h-2.5 rounded-sm bg-gray-200 dark:bg-gray-600 inline-block" />
             Principal ({formatPercent(100 - contributionSharePercent - growthSharePercent)})
           </span>
           <span className="flex items-center gap-1">
@@ -91,7 +91,7 @@ export function SummaryMetricsGrid({ result }: SummaryMetricsGridProps) {
             Contributions ({formatPercent(contributionSharePercent)})
           </span>
           <span className="flex items-center gap-1">
-            <span className="w-2.5 h-2.5 rounded-sm bg-gray-900 inline-block" />
+            <span className="w-2.5 h-2.5 rounded-sm bg-gray-900 dark:bg-gray-100 inline-block" />
             Growth ({formatPercent(growthSharePercent)})
           </span>
         </div>
@@ -116,13 +116,15 @@ function MetricCard({
     <div
       className={[
         'border rounded-lg p-3',
-        highlight ? 'border-gray-900 bg-gray-900 text-white' : 'border-gray-200',
+        highlight
+          ? 'border-gray-900 dark:border-gray-100 bg-gray-900 dark:bg-gray-100'
+          : 'border-gray-200 dark:border-gray-700',
       ].join(' ')}
     >
       <p
         className={[
           'text-xs mb-1',
-          highlight ? 'text-gray-400' : 'text-gray-500',
+          highlight ? 'text-gray-400 dark:text-gray-500' : 'text-gray-500 dark:text-gray-400',
         ].join(' ')}
       >
         {label}
@@ -130,7 +132,7 @@ function MetricCard({
       <p
         className={[
           'text-base font-semibold',
-          highlight ? 'text-white' : 'text-gray-900',
+          highlight ? 'text-white dark:text-gray-900' : 'text-gray-900 dark:text-gray-100',
         ].join(' ')}
       >
         {value}
@@ -163,15 +165,15 @@ function MilestoneRow({ result }: { result: SimulationResult }) {
   if (items.length === 0) return null;
 
   return (
-    <div className="border border-gray-200 rounded-lg p-4">
-      <p className="text-xs text-gray-500 uppercase tracking-wide mb-2">
+    <div className="border border-gray-200 dark:border-gray-700 rounded-lg p-4">
+      <p className="text-xs text-gray-500 dark:text-gray-400 uppercase tracking-wide mb-2">
         Key Milestones
       </p>
       <div className="flex flex-col gap-1.5">
         {items.map((item) => (
           <div key={item.label} className="flex justify-between text-sm">
-            <span className="text-gray-600">{item.label}</span>
-            <span className="font-medium text-gray-900">{item.value}</span>
+            <span className="text-gray-600 dark:text-gray-400">{item.label}</span>
+            <span className="font-medium text-gray-900 dark:text-gray-100">{item.value}</span>
           </div>
         ))}
       </div>

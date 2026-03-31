@@ -4,21 +4,13 @@ import { useState } from 'react';
 import { useSimulatorStore } from '@/features/simulator/store';
 import { InputField } from './InputField';
 import { SelectField } from './SelectField';
-import type { Frequency, RateMode, VariableScenarioPreset } from '@/domain/simulation/types';
-import { PRESET_SCENARIO_LABELS } from '@/domain/simulation/scenarios';
+import type { Frequency } from '@/domain/simulation/types';
 
 const FREQUENCY_OPTIONS: { value: Frequency; label: string }[] = [
   { value: 'monthly', label: 'Monthly' },
   { value: 'quarterly', label: 'Quarterly' },
   { value: 'annually', label: 'Annually' },
 ];
-
-const PRESET_OPTIONS = (
-  Object.entries(PRESET_SCENARIO_LABELS) as [
-    Exclude<VariableScenarioPreset, 'custom'>,
-    string,
-  ][]
-).map(([value, label]) => ({ value, label }));
 
 export function InputPanel() {
   const { inputs, validationErrors, setInput, resetToDefaults } = useSimulatorStore();
@@ -76,52 +68,17 @@ export function InputPanel() {
         onChange={(e) => setInput('contributionFrequency', e.target.value as Frequency)}
       />
 
-      {/* Rate Mode Toggle */}
-      <div className="flex flex-col gap-1">
-        <span className="text-sm font-medium text-gray-900">Return Mode</span>
-        <div className="flex border border-gray-300 rounded overflow-hidden" role="group" aria-label="Return mode">
-          {(['fixed', 'variable'] as RateMode[]).map((mode) => (
-            <button
-              key={mode}
-              type="button"
-              onClick={() => setInput('rateMode', mode)}
-              aria-pressed={inputs.rateMode === mode}
-              className={[
-                'flex-1 py-2 text-sm font-medium capitalize transition-colors',
-                inputs.rateMode === mode
-                  ? 'bg-black text-white'
-                  : 'bg-white text-gray-700 hover:bg-gray-50',
-              ].join(' ')}
-            >
-              {mode}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {inputs.rateMode === 'fixed' ? (
-        <InputField
-          label="Annual Return Rate"
-          id="annualReturnRate"
-          type="number"
-          step={0.1}
-          suffix="%"
-          defaultValue={inputs.annualReturnRate}
-          key={`rate-${inputs.annualReturnRate}`}
-          onBlur={(e) => handleNumber('annualReturnRate', e.target.value)}
-          error={validationErrors.annualReturnRate}
-        />
-      ) : (
-        <SelectField
-          label="Return Scenario"
-          id="variableScenarioPreset"
-          options={PRESET_OPTIONS}
-          value={inputs.variableScenarioPreset ?? 'average'}
-          onChange={(e) =>
-            setInput('variableScenarioPreset', e.target.value as VariableScenarioPreset)
-          }
-        />
-      )}
+      <InputField
+        label="Annual Return Rate"
+        id="annualReturnRate"
+        type="number"
+        step={0.1}
+        suffix="%"
+        defaultValue={inputs.annualReturnRate}
+        key={`rate-${inputs.annualReturnRate}`}
+        onBlur={(e) => handleNumber('annualReturnRate', e.target.value)}
+        error={validationErrors.annualReturnRate}
+      />
 
       <SelectField
         label="Compounding Frequency"
@@ -146,22 +103,22 @@ export function InputPanel() {
       />
 
       {/* Advanced section */}
-      <div className="border-t border-gray-200 pt-3">
+      <div className="border-t border-gray-200 dark:border-gray-700 pt-3">
         <button
           type="button"
           onClick={() => setAdvancedOpen(!advancedOpen)}
           aria-expanded={advancedOpen}
-          className="flex items-center justify-between w-full text-sm font-medium text-gray-700 hover:text-gray-900"
+          className="flex items-center justify-between w-full text-sm font-medium text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-gray-100"
         >
           <span>Advanced Settings</span>
-          <span className="text-gray-400 text-xs">{advancedOpen ? '▲' : '▼'}</span>
+          <span className="text-gray-400 dark:text-gray-500 text-xs">{advancedOpen ? '▲' : '▼'}</span>
         </button>
 
         {advancedOpen && (
           <div className="flex flex-col gap-4 mt-4">
             {/* Contribution Step-Up */}
             <div className="flex items-center justify-between">
-              <label htmlFor="stepUpToggle" className="text-sm text-gray-700">
+              <label htmlFor="stepUpToggle" className="text-sm text-gray-700 dark:text-gray-300">
                 Annual Contribution Step-Up
               </label>
               <button
@@ -173,7 +130,7 @@ export function InputPanel() {
                 }
                 className={[
                   'relative inline-flex h-5 w-9 rounded-full transition-colors',
-                  inputs.contributionStepUpEnabled ? 'bg-black' : 'bg-gray-300',
+                  inputs.contributionStepUpEnabled ? 'bg-black dark:bg-white' : 'bg-gray-300 dark:bg-gray-600',
                 ].join(' ')}
               >
                 <span
@@ -226,7 +183,7 @@ export function InputPanel() {
       <button
         type="button"
         onClick={resetToDefaults}
-        className="mt-1 text-sm text-gray-500 underline underline-offset-2 hover:text-gray-900 text-left"
+        className="mt-1 text-sm text-gray-500 dark:text-gray-400 underline underline-offset-2 hover:text-gray-900 dark:hover:text-gray-100 text-left"
       >
         Reset to defaults
       </button>

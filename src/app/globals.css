@@ -12,11 +12,10 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.dark {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  color-scheme: dark;
 }
 
 body {
@@ -24,3 +23,57 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Light mode: force all input and select backgrounds to white */
+html:not(.dark) input,
+html:not(.dark) select {
+  background-color: #ffffff;
+}
+
+/* Light mode: force all gray text shades to black for maximum readability */
+html:not(.dark) .text-gray-400,
+html:not(.dark) .text-gray-500,
+html:not(.dark) .text-gray-600,
+html:not(.dark) .text-gray-700,
+html:not(.dark) .text-gray-900 {
+  color: #000000;
+}
+
+/*
+ * Dark mode overrides.
+ * Turbopack does not respect @custom-variant dark, so dark: utilities are
+ * compiled as @media (prefers-color-scheme: dark) and cannot be activated by
+ * a class toggle. These rules replicate each dark: utility under the .dark
+ * ancestor selector so that toggling .dark on <html> works correctly.
+ */
+
+/* text */
+.dark .dark\:text-gray-100 { color: #f3f4f6; }
+.dark .dark\:text-gray-300 { color: #d1d5db; }
+.dark .dark\:text-gray-400 { color: #9ca3af; }
+.dark .dark\:text-gray-500 { color: #6b7280; }
+.dark .dark\:text-gray-900 { color: #111827; }
+
+/* backgrounds */
+.dark .dark\:bg-white     { background-color: #ffffff; }
+.dark .dark\:bg-gray-100  { background-color: #f3f4f6; }
+.dark .dark\:bg-gray-600  { background-color: #4b5563; }
+.dark .dark\:bg-gray-700  { background-color: #374151; }
+.dark .dark\:bg-gray-800  { background-color: #1f2937; }
+
+/* borders */
+.dark .dark\:border-gray-100 { border-color: #f3f4f6; }
+.dark .dark\:border-gray-600 { border-color: #4b5563; }
+.dark .dark\:border-gray-700 { border-color: #374151; }
+
+/* hover */
+.dark .dark\:hover\:bg-gray-700:hover { background-color: #374151; }
+.dark .dark\:hover\:bg-gray-800:hover { background-color: #1f2937; }
+.dark .dark\:hover\:text-gray-100:hover { color: #f3f4f6; }
+
+/* focus */
+.dark .dark\:focus\:ring-gray-400:focus { --tw-ring-color: #9ca3af; }
+.dark .dark\:focus\:border-gray-400:focus { border-color: #9ca3af; }
+
+/* disabled */
+.dark .dark\:disabled\:bg-gray-700:disabled { background-color: #374151; }
