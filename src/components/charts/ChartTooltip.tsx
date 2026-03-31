@@ -20,7 +20,7 @@ export function ChartTooltip({
   if (!point) return null;
 
   return (
-    <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded shadow-sm p-3 text-xs min-w-[180px]">
+    <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded shadow-md p-3 text-xs min-w-[180px]" style={{ background: 'white' }}>
       <p className="font-semibold text-gray-900 dark:text-gray-100 mb-2">Year {label}</p>
       <div className="flex flex-col gap-1">
         <Row

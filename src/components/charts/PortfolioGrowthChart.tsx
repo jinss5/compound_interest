@@ -61,7 +61,10 @@ export function PortfolioGrowthChart({ result }: PortfolioGrowthChartProps) {
               axisLine={false}
               width={60}
             />
-            <Tooltip content={<ChartTooltip />} />
+            <Tooltip
+              content={<ChartTooltip />}
+              wrapperStyle={{ background: 'transparent', border: 'none', boxShadow: 'none', padding: 0 }}
+            />
 
             {/* Stacked areas — monochrome with opacity levels */}
             <Area
