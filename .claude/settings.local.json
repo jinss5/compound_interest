@@ -6,7 +6,10 @@
       "Bash(npx:*)",
       "Bash(npm install:*)",
       "Bash(npm test:*)",
-      "Bash(git add:*)"
+      "Bash(git add:*)",
+      "Bash(git commit:*)",
+      "Bash(npm run:*)",
+      "Bash(curl -s \"http://localhost:3000/_next/static/chunks/%5Broot-of-the-server%5D__02nfq85._.css\")"
     ]
   }
 }
